@@ -1,0 +1,232 @@
+:root {
+  --bg: #f6f2e8;
+  --surface: #fff9f0;
+  --surface-strong: #fff4df;
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --brand: #0f766e;
+  --brand-strong: #134e4a;
+  --accent: #f97316;
+  --danger: #b91c1c;
+  --ok: #15803d;
+  --ring: rgba(15, 118, 110, 0.3);
+  --shadow: 0 16px 36px rgba(0, 0, 0, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 15%, #fef6e7, transparent 28%),
+    radial-gradient(circle at 80% 90%, #e3f5f3, transparent 32%), var(--bg);
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.bg-shape {
+  position: fixed;
+  z-index: -1;
+  border-radius: 999px;
+  filter: blur(6px);
+}
+
+.bg-shape-1 {
+  width: 340px;
+  height: 340px;
+  top: -80px;
+  right: -100px;
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.25), rgba(249, 115, 22, 0.2));
+}
+
+.bg-shape-2 {
+  width: 260px;
+  height: 260px;
+  bottom: -80px;
+  left: -70px;
+  background: linear-gradient(135deg, rgba(20, 83, 45, 0.2), rgba(15, 118, 110, 0.18));
+}
+
+.site-header {
+  text-align: center;
+  padding: 2.2rem 1rem 1.2rem;
+  animation: fade-up 520ms ease both;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-family: "Fraunces", serif;
+  font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: 0.01em;
+}
+
+.site-header p {
+  margin: 0.4rem 0 0;
+  color: var(--ink-soft);
+}
+
+.container {
+  width: min(960px, 92vw);
+  margin: 0 auto 2.5rem;
+}
+
+.card {
+  background: linear-gradient(170deg, var(--surface), var(--surface-strong));
+  border: 1px solid rgba(15, 118, 110, 0.18);
+  border-radius: 20px;
+  padding: clamp(1.1rem, 2.4vw, 2rem);
+  box-shadow: var(--shadow);
+}
+
+.reveal {
+  animation: fade-up 650ms ease both;
+}
+
+h2,
+h3,
+h4 {
+  margin-top: 0;
+}
+
+.topic-form,
+.quiz-form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+input[type="text"] {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  padding: 0.75rem 0.9rem;
+  font-size: 1rem;
+  background: #fff;
+}
+
+input[type="text"]:focus,
+input[type="radio"]:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 1px;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-strong));
+  color: #fff;
+  padding: 0.74rem 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.02);
+}
+
+.alert {
+  border: 1px solid rgba(185, 28, 28, 0.3);
+  background: rgba(254, 226, 226, 0.8);
+  color: var(--danger);
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  margin-bottom: 0.5rem;
+}
+
+.question-block {
+  padding: 0.9rem;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid rgba(15, 118, 110, 0.25);
+  border-radius: 10px;
+  padding: 0.55rem 0.65rem;
+  background: #fff;
+}
+
+.option-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.1);
+  color: var(--brand-strong);
+  font-weight: 700;
+}
+
+.score-pill {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.12);
+  border: 1px solid rgba(15, 118, 110, 0.28);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.feedback-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.feedback-item {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.ok {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.bad {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.next-steps {
+  margin-bottom: 1.1rem;
+}
+
+@media (max-width: 760px) {
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header {
+    padding-top: 1.5rem;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

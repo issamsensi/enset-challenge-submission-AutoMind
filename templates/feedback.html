@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card reveal">
+  <h2>Your Results</h2>
+
+  <div class="score-pill">
+    Score: {{ feedback.score.correct }}/{{ feedback.score.total }}
+    ({{ feedback.score.percentage }}%)
+  </div>
+
+  <h3>Per-Question Feedback</h3>
+  <div class="feedback-list">
+    {% for item in feedback.question_feedback %}
+    <article class="feedback-item">
+      <h4>Question {{ item.id }}</h4>
+      <p>
+        <strong>Status:</strong>
+        {% if item.is_correct %}
+        <span class="ok">Correct</span>
+        {% else %}
+        <span class="bad">Incorrect</span>
+        {% endif %}
+      </p>
+      <p>
+        <strong>Your Answer:</strong> {{ item.student_answer }} |
+        <strong>Correct Answer:</strong> {{ item.correct_answer }}
+      </p>
+      <p>{{ item.feedback }}</p>
+    </article>
+    {% endfor %}
+  </div>
+
+  <h3>Overall Feedback</h3>
+  <p>{{ feedback.overall_feedback }}</p>
+
+  <h3>Next Steps</h3>
+  <ul class="next-steps">
+    {% for step in feedback.next_steps %}
+    <li>{{ step }}</li>
+    {% endfor %}
+  </ul>
+
+  <form method="post" action="{{ url_for('reset') }}">
+    <button type="submit">Start New Topic</button>
+  </form>
+</section>
+{% endblock %}

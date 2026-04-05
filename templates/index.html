@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card reveal">
+  <h2>Start a New Study Session</h2>
+  <p>
+    Enter any topic. ResearchAgent will summarize it, QuizAgent will build your quiz,
+    and FeedbackAgent will coach your next steps.
+  </p>
+
+  {% if error %}
+  <div class="alert">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" class="topic-form">
+    <label for="topic">Topic</label>
+    <input
+      id="topic"
+      name="topic"
+      type="text"
+      placeholder="Example: Quantum Mechanics"
+      required
+    />
+    <button type="submit">Generate Study Quiz</button>
+  </form>
+</section>
+{% endblock %}

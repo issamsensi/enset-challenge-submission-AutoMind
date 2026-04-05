@@ -1,0 +1,5 @@
+crewai
+flask
+groq
+litellm
+python-dotenv
